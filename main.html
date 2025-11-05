@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Погода по координатам</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    input { margin: 5px; padding: 5px; width: 200px; }
+    button { padding: 5px 10px; margin: 5px; }
+    #weather { margin-top: 20px; }
+    .card { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; border-radius: 5px; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+  <h2>Узнать погоду по координатам</h2>
+  <label>Широта: <input type="text" id="lat" placeholder="например, 53.9"></label><br>
+  <label>Долгота: <input type="text" id="lon" placeholder="например, 27.5667"></label><br>
+  <button onclick="getWeather()">Показать погоду</button>
+  <button onclick="clearWeather()">Сбросить все карточки</button>
+
+  <div id="weather"></div>
+  <div id="error" class="error"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
