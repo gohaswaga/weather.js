@@ -1,0 +1,84 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    transition: background 0.5s ease;
+}
+
+.container {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 20px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+.inputs {
+    margin-bottom: 20px;
+}
+
+label {
+    margin-right: 10px;
+}
+
+input {
+    padding: 5px;
+    margin: 5px;
+    width: 120px;
+}
+
+button {
+    padding: 8px 15px;
+    margin-top: 10px;
+    cursor: pointer;
+    border: none;
+    background: #0078d7;
+    color: white;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #005fa3;
+}
+
+.info {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+.clear {
+    background: linear-gradient(to top, #87CEEB, #ffffff);
+}
+
+.clouds {
+    background: linear-gradient(to top, #d3d3d3, #ffffff);
+}
+
+.rain {
+    background: linear-gradient(to top, #4a90e2, #2c3e50);
+    color: white;
+}
+
+.snow {
+    background: linear-gradient(to top, #e0f7fa, #ffffff);
+}
+
+.thunderstorm {
+    background: linear-gradient(to top, #2c3e50, #000000);
+    color: white;
+}
+
+.mist {
+    background: linear-gradient(to top, #cfd9df, #e2ebf0);
+}
+
+.unknown {
+    background: linear-gradient(to top, #999999, #ffffff);
+}
