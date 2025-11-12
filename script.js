@@ -1,52 +1,89 @@
-async function getWeather() {
-  const lat = document.getElementById('lat').value.trim();
-  const lon = document.getElementById('lon').value.trim();
-  const weatherDiv = document.getElementById('weather');
-  const errorDiv = document.getElementById('error');
-  errorDiv.textContent = '';
+const key = my_key;       //вместо my_key нужно ввести ключ от api
 
-  if (!lat || !lon || isNaN(lat) || isNaN(lon)) {
-    errorDiv.textContent = 'Введите корректные числовые координаты.';
-    return;
-  }
+let lat = "53.9";
+let lon = "27.5567";
 
-  const apiKey = 'eb41aa2f2a8e4ebb81f317b10ccb6579';
-  const url = `https://api.weatherbit.io/v2.0/current?lat=${lat}&lon=${lon}&key=${apiKey}&lang=ru`;
+let url = `https://api.weatherbit.io/v2.0/current?lat=${lat}&lon=${lon}&key=${key}&units=I`;
 
-  try {
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error('Ошибка при получении данных с сервера');
+let info = [];
+
+const inputLat = document.getElementById("lat");
+const inputLon = document.getElementById("lon");
+const viewButton = document.getElementById("view");
+const infoDiv = document.getElementById("info");
+
+const isValidCoordinates = (lat, lon) => {
+    const latNum = parseFloat(lat);
+    const lonNum = parseFloat(lon);
+
+    if (isNaN(latNum) || isNaN(lonNum)) {
+        alert("Ожидалось число");
+        return false;
     }
-
-    const data = await response.json();
-    const weather = data.data[0];
-
-    if (!weather) {
-      throw new Error('Не удалось получить данные о погоде');
+    if (latNum < -90 || latNum > 90) {
+        alert("Широта от -90 до 90");
+        return false;
     }
+    if (lonNum < -180 || lonNum > 180) {
+        alert("Долгота от -180 до 180");
+        return false;
+    }
+    return true;
+};
 
-    const city = weather.city_name || 'Неизвестный город';
-    const temp = weather.temp;
-    const description = weather.weather.description;
-    const iconCode = weather.weather.icon;
-    const iconUrl = `https://www.weatherbit.io/static/img/icons/${iconCode}.png`;
+const changeWeatherStyle = (code) => {
+    const body = document.body;
+    body.className = "";
 
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML = `
-      <h3>Погода в ${city}</h3>
-      <p>Температура: ${temp}°C</p>
-      <p>Описание: ${description}</p>
-      <img src="${iconUrl}" alt="Иконка погоды">
-    `;
-    weatherDiv.appendChild(card);
-  } catch (err) {
-    errorDiv.textContent = `Ошибка: ${err.message}`;
-  }
-}
+    if (code === 800) {
+        body.classList.add("clear");
+    } else if (code >= 801 && code <= 804) {
+        body.classList.add("clouds");
+    } else if (code >= 200 && code <= 233) {
+        body.classList.add("thunderstorm");
+    } else if (code >= 300 && code <= 522) {
+        body.classList.add("rain");
+    } else if (code >= 600 && code <= 623) {
+        body.classList.add("snow");
+    } else if (code >= 700 && code <= 751) {
+        body.classList.add("mist");
+    } else {
+        body.classList.add("unknown");
+    }
+};
 
-function clearWeather() {
-  document.getElementById('weather').innerHTML = '';
-  document.getElementById('error').textContent = '';
-}
+const fetchUrl = (url) => {
+    fetch(url)
+        .then(response => response.json())
+        .then(data => {
+            info = data.data;
+            console.log(info);
+
+            const weather = info[0];
+            changeWeatherStyle(weather.weather.code);
+
+            const tempCelsius = ((weather.temp - 32) / 1.8).toFixed(2);
+
+            infoDiv.innerHTML = `
+                <p>Город: ${weather.city_name}</p>
+                <p>Температура: ${tempCelsius}°C</p>
+                <p>Погода: ${weather.weather.description}</p>
+                <img src="https://www.weatherbit.io/static/img/icons/${weather.weather.icon}.png" alt="Иконка погоды">
+            `;
+        })
+        .catch(error => console.error("Ошибка:", error));
+};
+
+const viewWeather = () => {
+    lat = inputLat.value;
+    lon = inputLon.value;
+
+    if (!isValidCoordinates(lat, lon)) return;
+
+    url = `https://api.weatherbit.io/v2.0/current?lat=${lat}&lon=${lon}&key=${key}&units=I`;
+    fetchUrl(url);
+
+    infoDiv.style.display = "block";
+};
+
+viewButton.addEventListener("click", viewWeather);
